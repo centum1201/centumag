@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>센텀매거진</title>
+<meta name="claude:search" content="센텀매거진 인터넷신문 홈페이지. 경제, IT, 산업, 사회, 문화, 지역 여섯 섹션의 기사를 읽고 검색한다. 광안대교와 센텀시티 야경 일러스트가 첫 화면을 채우는 뉴스 매거진 웹사이트.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="부산 센텀에서 전하는 경제·IT·산업·사회·문화·지역 소식, 센텀매거진">
+<meta property="og:title" content="센텀매거진"><meta property="og:type" content="website"><meta property="og:url" content="https://centumag.co.kr/">
+<meta property="og:description" content="부산 센텀에서 전하는 경제·IT·산업·사회·문화·지역 소식">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1330);--ink:light-dark(#10183a,#eef1ff);--sub:light-dark(#525a78,#aeb7da);--line:light-dark(#d9dded,#2b3564);--blue:light-dark(#1b3fae,#9db4ff);--field:#1b3fae;--pink:light-dark(#ffd9d2,#3a2550);--red:light-dark(#d62f1c,#ff8370)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.logo{font:400 clamp(38px,6vw,60px)/1 "Black Han Sans","Malgun Gothic",sans-serif}
+svg,img{display:block;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.util{display:flex;justify-content:flex-end;gap:0 18px;font-size:14px;margin-bottom:-14px}.util a{padding:11px 0}
+.top{display:flex;align-items:end;justify-content:space-between;gap:16px;padding-block:22px 16px;flex-wrap:wrap}
+.top small{font-size:14px;color:var(--sub);display:block;margin-top:8px}
+form{display:flex;border:2px solid var(--ink);width:min(100%,300px)}
+input{flex:1;border:0;background:none;color:inherit;font:inherit;padding:0 12px;height:44px}
+button{border:0;background:var(--ink);color:var(--bg);font:500 15px/1 inherit;font-family:inherit;padding:0 18px;min-height:44px;cursor:pointer}
+nav{background:var(--field);color:#fff;position:sticky;top:0;z-index:5}
+nav div{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:12px 18px;font-weight:500;white-space:nowrap}
+nav a:first-child{margin-left:-18px}
+nav a[aria-current]{background:#fff;color:#1b3fae;font-weight:700}
+@media(max-width:600px){nav a{padding-inline:13px}nav a:first-child{margin-left:-13px}form{width:100%}}
+</style>
+<header>
+<div class="w util"><a href="#join">회원가입</a><a href="#login">로그인</a><a href="#find">ID/비번찾기</a></div>
+<div class="w top">
+  <div><a class="logo" href="#home" aria-label="센텀매거진 첫 화면">센텀매거진</a><small>부산 센텀에서 전하는 경제·산업·문화·지역 소식 <span id="day"></span></small></div>
+  <form id="sf" role="search"><input id="q" type="search" placeholder="기사 검색" aria-label="기사 검색"><button>검색</button></form>
+</div>
+</header>
+<nav aria-label="섹션"><div class="w" id="nav"></div></nav>
+
+<main id="home">
+<style>
+.hero{position:relative;background:#1b3fae;color:#fff}
+.hero svg{height:clamp(430px,50vw,600px)}
+.hero .w{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:clamp(24px,4vw,52px)}
+.hero h1{font:400 clamp(32px,5vw,52px)/1.12 "Black Han Sans","Malgun Gothic",sans-serif;max-width:13em;color:#10183a}
+.hero p{max-width:33em;margin-top:14px;color:#10183a;font-weight:500}
+.note{font-size:14px;color:var(--sub);padding-block:12px;border-bottom:1px solid var(--line)}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:34px 44px}
+.pick h2{font-size:21px;line-height:1.35;margin-top:14px}.pick p{color:var(--sub);margin-top:6px}
+.tag{color:var(--red);font-weight:700;font-size:14px}
+.secs{background:var(--pink)}
+.secs .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px;padding-block:44px 56px}
+.sh{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--ink)}
+.sh h2{font:400 26px/1.2 "Black Han Sans","Malgun Gothic",sans-serif}
+.sh a{font-size:14px;padding:12px 0 12px 12px}
+.row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding-block:16px;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.row h3{font-size:17px;line-height:1.4}.row p{font-size:14px;line-height:1.5;color:var(--sub);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tip{background:var(--field);color:#fff}
+.tip .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding-block:36px}
+.tip h2{font:400 clamp(26px,4vw,38px)/1.2 "Black Han Sans","Malgun Gothic",sans-serif}.tip p{margin-top:8px}
+.tip a{background:#fff;color:#1b3fae;font-weight:700;padding:14px 24px}
+@media(max-width:960px){.secs .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.secs .w,.pick,.tip .w{grid-template-columns:minmax(0,1fr)}.tip a{justify-self:start}}
+</style>
+<section class="hero">
+<svg viewBox="0 0 1240 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="해 질 녘 센텀시티 건물들과 바다 위 광안대교 일러스트">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9d2"/><stop offset=".65" stop-color="#ffae9f"/><stop offset="1" stop-color="#f58a86"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4468d8"/><stop offset="1" stop-color="#16338f"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1240v480H0z"/><circle cx="905" cy="330" r="72" fill="#fff1e8"/>
+<path fill="#d98aa6" d="M0 430q130-90 270-40t250-20 260 30 240-50 220 40v90H0z"/>
+<g fill="#7d6cb8"><path d="M640 330h46v140h-46zM700 290h40v180h-40zM1130 300h52v170h-52zM1010 340h44v130h-44zM560 360h60v110h-60z"/></g>
+<g id="bd"><path fill="#3a4ea8" d="M760 470V250q34-40 60-46v266zM1064 470V262l50-26v234z"/><path fill="#2b3c91" d="M820 470V204q30 14 38 60v206zM1114 470V236l22 20v214z"/><path fill="#3a4ea8" d="M1190 470V320h50v150z"/><path fill="#22307a" d="M880 430l190-34 20 18-190 34zM910 440h22v30h-22zM1030 420h14v50h-14z"/></g>
+<g id="win" fill="#ffe3a8"></g>
+<path fill="url(#sea)" d="M0 468h1240v132H0z"/><path fill="#ffb9a8" opacity=".75" d="M850 480h110v5H850zM872 496h70v5h-70zM860 514h90v5h-90zM886 534h42v5h-42z"/>
+<g id="br" stroke="#fff" fill="none"></g>
+<g fill="#fff"><path d="M250 548h84l-14 20h-56z"/><path d="M288 498v44h-32zM294 506v36h26z" fill="#ffd9d2"/></g>
+</svg>
+<div class="w"><h1><a id="lt" href="#article-1"></a></h1><p id="lp"></p></div>
+</section>
+<p class="w note">창간 준비호입니다. 그림은 자체 제작한 일러스트입니다. <a href="#centum" style="text-decoration:underline">센텀 소식만 보기</a></p>
+<section class="w pick" id="pick" aria-label="추천 기사"></section>
+<section class="secs"><div class="w" id="secs"></div></section>
+<section class="tip"><div class="w"><div><h2>동네 소식, 배움의 현장을 알려주세요</h2><p>교육 현장과 지역의 이야기를 기다립니다. 전화 070-7599-1239</p></div><a href="#report">기사 제보 안내</a></div></section>
+</main>
+
+<main id="view" hidden>
+<style>
+#view{padding-block:36px 64px;min-height:55vh}
+#view h1{font:400 clamp(32px,5vw,46px)/1.18 "Black Han Sans","Malgun Gothic",sans-serif;margin-bottom:12px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;border-top:3px solid var(--ink);margin-top:20px}
+.list .row{grid-template-columns:150px minmax(0,1fr)}
+.art{max-width:760px;margin:auto}.art>p{font-size:17px;line-height:1.85;margin-top:20px}.art h2{font-size:22px;margin-top:34px}
+.by{color:var(--sub);font-size:15px;padding-bottom:20px}.lead{font-weight:500}.art>.src{font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px}.src a{text-decoration:underline;text-underline-offset:3px}
+.btns{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap}.btns a{border:2px solid var(--ink);padding:9px 18px;font-weight:500}
+@media(max-width:760px){.list{grid-template-columns:minmax(0,1fr)}.list .row{grid-template-columns:112px minmax(0,1fr)}}
+</style>
+<div class="w" id="out"></div>
+</main>
+
+<footer>
+<style>
+footer{background:light-dark(#f2f2f2,#141b3a);padding-block:22px 44px;font-size:14px;line-height:1.75;color:light-dark(#444,#c3cae6)}
+footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;font-size:15px;font-weight:500;color:var(--ink);margin-bottom:12px}footer li a{display:block;padding:10px 0}
+footer b{color:var(--ink)}footer .cp{margin-top:14px;font-size:13px}
+</style>
+<div class="w">
+<ul><li><a href="#about">매체소개</a></li><li><a href="#privacy">개인정보보호정책</a></li><li><a href="#terms">이용약관</a></li><li><a href="#youth">청소년보호정책</a></li></ul>
+<!-- 발행 정보: 등록증을 받으면 등록번호와 등록일을 바꾸세요 -->
+<p><b>센텀매거진</b> 대표자 : 김영애 &nbsp;T : 070-7599-1239 / F : 051-781-5051 &nbsp;사업자번호 : 618-95-18011</p>
+<p>48059 부산시 해운대구 센텀중앙로 48 에이스하이테크 503호 (우동)</p>
+<p>청소년 보호책임자 : 김영애 / 발행인 : 김영애 / 편집인 : 김영애</p>
+<p>제호 : 센텀매거진 / 등록번호 : 등록 준비 중 / 등록일 : 2026년 12월 24일(예정) / 발행일 : 2027년 01월 20일(예정)</p>
+<p>개인정보보호책임자 : 김영애 &nbsp;Tel : 070-7599-1239</p>
+<p class="cp">copyright © <b>센텀매거진</b>. All Rights Reserved.</p>
+</div>
+</footer>
+
+<script>
+{
+/* ===== 섹션 ===== */
+const S={eco:'경제',it:'IT',ind:'산업',soc:'사회',cul:'문화',loc:'지역'};
+
+/* ===== 기사 목록 =====
+   새 기사는 맨 위에 추가하세요. id는 겹치지 않는 숫자, s는 위 섹션의 영문 키.
+   c:1 을 넣으면 '센텀 소식'으로 표시됩니다. (전체의 30% 이상 유지)
+   사진은 img:'photos/파일명.jpg', 없으면 g에 적은 번호의 그림이 나옵니다.
+   본문(b)에서 '## '로 시작하는 줄은 소제목, src는 참고 자료 [이름, 주소]입니다. */
+const A=[
+{id:1,c:1,g:1,s:'loc',d:'2026.12.23',t:'비행장이 있던 자리, 영화와 전시의 도시가 되다',x:'옛 수영비행장 터가 센텀시티로 바뀌기까지. 벡스코와 영화의전당을 따라 동네의 시간을 걸어봅니다.',b:['지금의 센텀시티에는 한때 활주로가 있었습니다. 수영비행장으로 쓰이던 넓은 땅이 도시개발을 거쳐 전시장과 영화관, 방송과 IT 기업이 모인 업무지구로 바뀌었습니다.','## 전시장이 먼저 들어섰다','2001년 문을 연 벡스코는 이 일대의 성격을 정한 시설입니다. 전시와 국제회의가 열릴 때마다 외지 방문객이 찾으면서 숙박과 교통, 행사 관련 일자리도 함께 움직였습니다.','## 영화의전당이 더한 풍경','2011년에는 부산국제영화제의 전용관인 영화의전당이 개관했습니다. 기둥 하나로 받친 거대한 지붕은 센텀시티를 대표하는 장면이 됐습니다.','벡스코에서 영화의전당까지는 걸어서 둘러볼 수 있는 거리입니다. 수영강 산책로까지 이어 걸으면 도시가 바뀐 과정을 한나절에 볼 수 있습니다.']},
+{id:20,c:1,g:20,s:'cul',d:'2026.12.23',t:'영화의전당 크리스마스 마을, 25일까지 문 연다',x:'센텀시티 야외광장이 다섯 가지 테마의 겨울 마을로 바뀌었습니다. 이번 주가 마지막입니다.',b:['영화의전당 야외광장에서 열리는 ‘크리스마스 빌리지 부산 2026’이 이달 25일 막을 내립니다. 부산시와 영화의전당, 푸드트래블이 함께 마련한 겨울 축제입니다.','## 먹거리와 공연, 마켓을 한자리에','광장은 다섯 개 테마 공간으로 나뉘며 입구에서는 산타의 굴뚝을 본뜬 문이 손님을 맞습니다. 산타와 우편배달부 같은 마을 캐릭터도 만날 수 있습니다.','21일부터 25일까지는 오전 11시에 열어 밤 10시에 닫습니다. 유료 사전 예약으로 운영하므로 방문 전에 예약 상황을 확인하세요.'],src:[['복지TV부울경방송','https://www.wbcb.co.kr/news/articleView.html?idxno=108014'],['부산 겨울 빛축제 안내','https://busan.net/guide/busan-winter-lights/']]},
+{id:21,c:1,g:6,s:'soc',d:'2026.12.23',t:'센텀직업전문학교, 1월 11일 AI 디자인 과정 개강',x:'생성형 AI를 활용해 UI/UX와 웹, 모션그래픽을 배우는 국비 과정이 5월 24일까지 이어집니다.',b:['센텀직업전문학교가 2027년 1월 11일 ‘생성형 AI 활용 UI/UX·웹·모션그래픽 디자인 과정’을 시작합니다. 수업은 5월 24일까지 진행됩니다.','## 화면 설계부터 움직이는 그래픽까지','앱과 웹 화면을 설계하는 UI/UX, 웹 디자인, 모션그래픽을 생성형 AI 도구와 함께 익히는 과정입니다.','국비 지원 과정으로 자부담금과 훈련장려금은 개인 조건에 따라 달라집니다. 참여 자격과 남은 자리는 학교(051-781-5052)에서 확인할 수 있습니다.','센텀직업전문학교는 센텀매거진 발행인이 운영하는 교육기관입니다.']},
+{id:22,g:22,s:'eco',d:'2026.12.22',t:'정부 “내년 3.9% 성장”, 민생에 50조 원 투입',x:'일자리와 서민금융, 주거를 앞세운 2027년 경제정책방향이 나왔습니다.',b:['정부가 22일 2027년 경제정책방향을 발표하며 내년 경제성장률을 3.9%로 내다봤습니다. 올해 전망치 3.8%보다 조금 높고 한국은행 전망 4.1%보다는 낮습니다.','## 세 가지 민생 과제','일자리, 서민금융, 주거를 3대 민생 프로젝트로 묶었습니다. 여기에 들어가는 재정은 50조 원 규모입니다.','취업 지원과 직업훈련으로 239만 명에게 기회를 주고, 공공지원 주택은 2030년까지 119만 호를 공급하는 것이 목표입니다.','성장을 이끄는 반도체의 온기가 골목까지 퍼질지가 내년 정책의 관건으로 꼽힙니다.'],src:[['전자신문','https://www.etnews.com/20261222000129'],['글로벌이코노믹','https://www.g-enews.com/article/Economy/2026/12/20261223094400354a6e8311f64_1']]},
+{id:23,g:11,s:'eco',d:'2026.12.22',t:'소상공인 4%대 정책자금 1조 원으로 늘린다',x:'가산금리도 낮춥니다. 업계는 반기면서도 임대료와 인건비 대책이 빠졌다고 지적했습니다.',b:['내년 소상공인에게 공급되는 4%대 정책자금이 1조 원으로 늘어납니다. 신용이 낮은 소상공인의 정책자금 가산금리는 1%포인트 내려갑니다.','## 보호에서 성장으로','정부는 성장 단계별 지원을 묶은 ‘강한 소상공인 올인원 성장 패키지’를 새로 만듭니다. 서민 대출인 햇살론도 6조 2,000억 원 규모로 공급합니다.','## 현장의 아쉬움','소상공인 업계는 환영하면서도 임대료, 카드 수수료, 인건비처럼 매달 나가는 비용을 줄일 방안이 담기지 않았다고 평가했습니다.'],src:[['서울경제TV','https://sentv.co.kr/article/view/sentv202612230216'],['글로벌이코노믹','https://www.g-enews.com/article/Economy/2026/12/20261223094400354a6e8311f64_1']]},
+{id:24,g:24,s:'it',d:'2026.12.22',t:'“AI는 왜 틀릴까” 첫 인공지능 안전 주간 열려',x:'딥페이크 탐지부터 편향 바로잡기까지, 안전 기술 연구 성과가 공개됐습니다.',b:['과학기술정보통신부가 22일부터 이틀간 서울에서 ‘2026 인공지능 안전 주간’을 열었습니다. AI 안전을 주제로 한 주간 행사는 이번이 처음입니다.','첫날에는 AI가 틀리는 이유와 신뢰를 다룬 KAIST 최재식 교수의 강연이 있었습니다. 편향을 고치는 기술과 딥페이크 탐지 연구도 소개됐습니다.','## 공격자가 되어 약점 찾기','참가자가 직접 AI의 허점을 찾아보는 레드티밍도 진행됐습니다. 개인정보 유출, 공공서비스의 잘못된 안내, 부정행위 가능성을 점검하는 프로그램입니다.'],src:[['제주타임뉴스','https://www.timenews.co.kr/article/1803478'],['한경일보','https://www.hkilbo.kr/news/articleView.html?idxno=157177']]},
+{id:25,g:25,s:'it',d:'2026.12.22',t:'달걀 줍는 AI, 불 끄는 로봇…국산 AI 반도체 현장으로',x:'농가와 재난 현장, 공장에서 시험 중인 기술이 한자리에 모였습니다.',b:['국산 AI 반도체를 실제 현장에 적용한 사례가 22일 과학기술정보통신부 성과공유회에서 소개됐습니다.','양계장에서는 AI가 달걀을 알아보고 거두는 작업을 맡습니다. 사람을 구하고 불을 끄는 로봇, 3D프린팅으로 산업 부품을 되살리는 로봇도 포함됐습니다.','## 화면 밖으로 나온 AI','글과 그림을 만드는 데 머물던 AI가 기계와 결합해 몸을 쓰는 일로 넓어지고 있습니다. 이런 기술을 피지컬 AI라고 부릅니다.'],src:[['한경일보','https://www.hkilbo.kr/news/articleView.html?idxno=157124']]},
+{id:26,c:1,g:7,s:'it',d:'2026.12.21',t:'수료생 작품, 이제 웹에서 본다',x:'센텀직업전문학교가 영상편집과 AI 영상 과정 수료생의 포트폴리오를 한 사이트에 모았습니다.',b:['센텀직업전문학교가 수료생 포트폴리오를 모은 웹사이트를 운영하고 있습니다. 영상편집과 AI 영상 과정의 작품이 중심입니다.','기수와 과정별로 포트폴리오를 계속 더하는 방식입니다. 과정을 고민하는 사람은 수료 뒤 어떤 결과물을 만들 수 있는지 미리 볼 수 있습니다.','## 과정을 고를 때 볼 것','작품의 화려함보다 본인이 만들고 싶은 종류의 결과물이 있는지를 살피는 편이 도움이 됩니다.','센텀직업전문학교는 센텀매거진 발행인이 운영하는 교육기관입니다.'],src:[['수료생 포트폴리오 사이트','https://centum1201.github.io/centum2026/']]},
+{id:10,c:1,g:10,s:'ind',d:'2026.12.21',t:'벡스코가 있는 동네, MICE 산업에서는 어떤 일을 할까',x:'회의와 포상관광, 컨벤션, 전시. 행사 하나에 얼마나 많은 직무가 움직이는지 봅니다.',b:['센텀시티의 벡스코에서는 전시와 국제회의가 열립니다. 이런 기업회의, 포상관광, 컨벤션, 전시를 묶어 MICE라고 부릅니다.','하나의 행사를 열기 위해 기획과 등록, 홍보, 통역, 무대, 숙박 담당자가 함께 일합니다.','## 콘텐츠 인력도 필요하다','행사 누리집과 현장 안내물, 홍보 영상은 모두 콘텐츠 작업입니다. 디자인과 영상 기술을 가진 사람이 행사 분야로 진출할 수 있는 이유입니다.','관심이 있다면 벡스코에서 열리는 행사를 관람하며 운영 방식을 살펴보는 것부터 시작해 보세요.']},
+{id:9,c:1,g:9,s:'cul',d:'2026.12.21',t:'센텀에 영화의 집이 생기기까지',x:'1996년 시작한 영화제가 전용관을 갖고, 부산은 유네스코 영화 창의도시가 됐습니다.',b:['부산국제영화제는 1996년에 시작됐습니다. 해마다 가을이면 영화인과 관객이 모이면서 부산은 영화의 도시로 알려졌습니다.','2011년 센텀시티에 영화의전당이 문을 열면서 영화제는 전용 공간을 갖게 됐습니다.','## 유네스코 영화 창의도시','부산은 2014년 유네스코 영화 창의도시로 지정됐습니다. 영화제뿐 아니라 촬영 지원과 교육, 시민의 참여가 함께 쌓인 결과입니다.','바다와 항구, 산동네와 고층 건물이 한 도시에 있다는 점도 촬영지로서 강점입니다.']},
+{id:27,g:12,s:'cul',d:'2026.12.16',t:'광안리, ‘올해의 관광지’로 뽑혔다',x:'광안대교 위를 수놓는 드론쇼가 2026년 한국관광의 별에서 국무총리상을 받았습니다.',b:['광안리해수욕장과 광안리 M 드론라이트쇼가 2026년 한국관광의 별 ‘올해의 관광지’로 선정됐습니다. 문화체육관광부와 한국관광공사가 16일 서울에서 시상식을 열었습니다.','올해의 관광지에 주는 국무총리상은 이번에 처음 생겼습니다. 해변과 다리가 만드는 풍경에 드론쇼라는 볼거리를 더한 점이 좋은 평가를 받았습니다.','## 간이역 카페도 수상','강원 정선의 나전역 카페는 지역상생 관광모델로 이름을 올렸습니다. 열차가 서는 간이역을 주민이 함께 운영하는 카페로 바꾼 곳입니다.'],src:[['환경일보','https://www.hkbs.co.kr/news/articleView.html?idxno=841736']]},
+{id:28,g:28,s:'it',d:'2026.12.15',t:'구독료 없는 ‘모두의 AI’ 세 가지 서비스 출시',x:'전화와 문자, 메신저, TV로 쓰는 국산 AI가 15일 동시에 나왔습니다.',b:['국민 누구나 구독료 없이 쓸 수 있는 ‘모두의 AI’가 15일 시작됐습니다. SKT의 에이닷올, 카카오의 톡톡박사, KT의 이음큐브 세 가지입니다.','전화, 문자, 메신저, TV처럼 이미 익숙한 기기에서 쓸 수 있게 한 점이 특징입니다. 세 서비스 모두 국내에서 개발한 AI 모델을 바탕으로 합니다.','## 처음 쓴다면','답이 그럴듯해도 틀릴 수 있습니다. 병원, 세금, 계약처럼 중요한 내용은 해당 기관에 다시 확인하고 주민등록번호 같은 개인정보는 입력하지 않는 것이 안전합니다.'],src:[['과학기술정보통신부 보도자료(정책브리핑)','https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791892'],['뉴에라코리아','https://newerakorea.com/news/2026/12/msit-dad75c20129815f9']]},
+{id:29,g:29,s:'eco',d:'2026.12.15',t:'한은 “물가, 상당 기간 2% 웃돌 것”',x:'올해 11월까지 소비자물가는 2.7% 올랐습니다. 내년에는 오름세가 조금 누그러질 전망입니다.',b:['한국은행이 15일 물가 점검 보고서에서 소비자물가 상승률이 한동안 목표인 2%를 넘을 것으로 내다봤습니다. 올해 1~11월 상승률은 2.7%로 지난해 2.1%보다 높았습니다.','## 기름값에서 가전제품까지','국제유가가 크게 뛴 데다 반도체와 원자재, 물류비 상승이 전자제품과 가공식품 값으로 번졌습니다.','유류세 인하 같은 에너지 정책은 7~11월 물가 상승률을 평균 0.8%포인트 낮춘 것으로 분석됐습니다. 한국은행이 보는 내년 물가 상승률은 2.4%입니다.'],src:[['뉴에라코리아','https://newerakorea.com/news/2026/12/bok-ec1bfd2612496df8'],['시대','https://www.sidae.com/article/2026121514022457932']]},
+{id:30,g:30,s:'ind',d:'2026.12.14',t:'수출 100달러 중 64달러는 ICT에서 나왔다',x:'11월 반도체 수출이 1년 전의 세 배를 훌쩍 넘었습니다.',b:['11월 우리나라 수출에서 정보통신산업(ICT)이 차지한 비중이 64%에 이르렀습니다. 8월부터 석 달간은 61~62% 수준이었습니다.','반도체 수출은 한 해 전보다 264.9%, 컴퓨터와 주변기기는 379.5% 늘었습니다. 디스플레이와 통신장비, 휴대폰도 증가했습니다.','## 쏠림은 숙제','한 분야가 수출을 이끌수록 그 분야의 경기가 꺾일 때 받는 충격도 커집니다. 다른 업종이 함께 자라는지 살펴볼 필요가 있습니다.'],src:[['산업통상부 보도자료','https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172539/view']]},
+{id:31,g:31,s:'cul',d:'2026.12.07',t:'외국인 관광객 2,000만 명 시대, 다음 목표는 3,000만',x:'지난달 역대 처음으로 2,000만 명을 넘었습니다. 이제 관심은 지역으로 향합니다.',b:['올해 한국을 찾은 외국인 관광객이 11월 12일 2,000만 명을 넘어섰습니다. 문화체육관광부는 2028년 3,000만 명을 다음 목표로 내놓았습니다.','## 서울 밖으로','정부는 여행객의 발길을 지역으로 넓히는 데 초점을 맞추고 있습니다. 부산처럼 바다와 축제, 전시장을 갖춘 도시에는 기회가 될 수 있습니다.','늘어난 손님이 며칠 머물며 동네 가게를 찾게 하는 콘텐츠가 앞으로의 과제입니다.'],src:[['문화체육관광부','https://www.mcst.go.kr/'],['문화체육관광부 보도자료 목록','https://www.mcst.go.kr/site/s_notice/press/pressList.jsp']]},
+{id:32,g:32,s:'soc',d:'2026.12.03',t:'내년 고용 예산 39조 원, 청년 첫 취업 돕는다',x:'청년 첫 취업지원제도가 새로 생기고 구직촉진수당은 월 65만 원으로 오릅니다.',b:['2027년 고용노동부 예산이 39조 1,401억 원으로 확정됐습니다. 올해보다 1조 4,639억 원 늘어난 규모입니다.','## 청년에게 무엇이 달라지나','청년 첫 취업지원제도가 신설돼 16만 명을 지원합니다. 구직촉진수당은 월 60만 원에서 65만 원으로 오릅니다.','청년 일경험 사업은 4만 2,000명 규모로 커지고, AI 등 혁신형 직업훈련도 강화됩니다. 신청 방법은 고용24와 고용센터 안내를 확인하세요.'],src:[['고용노동부 보도참고자료','https://www.moel.go.kr/common/downloadFile.do?file_seq=20261200428&bbs_seq=20348&bbs_id=12&file_ext=pdf']]},
+{id:33,g:33,s:'soc',d:'2026.12.02',t:'새해 최저임금 1만 700원, 월급으로는 얼마',x:'올해보다 3.7% 오릅니다. 주 40시간 기준 한 달 223만 6,300원입니다.',b:['2027년 최저임금은 시간당 1만 700원입니다. 올해 1만 320원보다 380원 오르며 모든 업종에 똑같이 적용됩니다.','## 월급으로 바꾸면','유급 주휴시간을 포함한 월 209시간으로 계산하면 223만 6,300원입니다. 근무시간이 다르면 금액도 달라집니다.','실업급여의 하한액도 하루 6만 8,480원으로 함께 오릅니다. 1월 급여명세서를 받으면 시간급이 제대로 반영됐는지 확인해 보세요.'],src:[['Lexology 인사노무 제도 안내','https://www.lexology.com/library/detail.aspx?g=1ad0bd55-d784-4be7-96b2-22ff6a538356']]},
+{id:34,g:34,s:'ind',d:'2026.12.01',t:'11월 수출 1,216억 달러, 월간 기준 역대 최대',x:'1년 전의 두 배로 늘었습니다. 올해 누적 수출은 1조 달러를 넘었습니다.',b:['11월 수출이 1,216억 4,000만 달러로 월간 최대 기록을 새로 썼습니다. 지난해 같은 달보다 100.2% 늘어난 금액입니다.','1월부터 11월까지 쌓인 수출은 1조 518억 달러입니다. 무역수지는 11월에만 486억 1,000만 달러 흑자를 냈습니다.','## 화장품과 라면도 한몫','주력 품목 20개 가운데 17개가 늘었습니다. 화장품은 14억 5,000만 달러, 농수산식품은 11억 9,000만 달러로 각각 11월 기준 가장 많았습니다.','이 수치는 1일 발표된 잠정치입니다.'],src:[['산업통상부 보도자료','https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view']]},
+{id:35,g:35,s:'loc',d:'2026.12.01',t:'해운대 밤바다에 ‘심해’가 열렸다, 빛축제 1월 10일까지',x:'구남로에서 백사장까지, 깊이 들어갈수록 밝아지는 빛의 길을 무료로 걷습니다.',b:['제13회 해운대빛축제가 구남로 해운대스퀘어와 해운대해수욕장에서 열리고 있습니다. 11월 28일 시작해 내년 1월 10일까지 이어집니다.','올해 주제는 ‘딥 다이브 해운대’입니다. 수면에서 깊은 바다로 내려가는 여정을 빛 조형물로 표현했습니다.','## 관람 정보','매일 오후 6시부터 밤 11시까지 불을 밝히며 관람료는 없습니다. 바닷바람이 차가우니 따뜻하게 입고 나서세요.'],src:[['국제뉴스','https://www.gukjenews.com/news/articleView.html?idxno=3744378'],['부산 겨울 빛축제 안내','https://busan.net/guide/busan-winter-lights/']]},
+{id:36,g:36,s:'loc',d:'2026.12.01',t:'남포동의 겨울, 광복로 트리축제 1월 말까지',x:'원도심 거리가 두 달 동안 불을 밝힙니다. 매일 오후 5시 30분에 켜집니다.',b:['광복로 겨울빛 트리축제가 12월 4일부터 내년 1월 31일까지 남포동 일대에서 열립니다. 관람은 무료입니다.','불은 매일 오후 5시 30분에 켜져 밤 10시 30분까지 이어집니다.','## 해운대와 묶어서','해운대빛축제도 1월 10일까지 열리므로 새해 초까지는 원도심과 해운대의 겨울 불빛을 모두 볼 수 있습니다.'],src:[['부산 겨울 빛축제 안내','https://busan.net/guide/busan-winter-lights/']]}
+];
+const PICK=[20,21,22];
+
+/* ===== 안내 페이지 ===== */
+const P={
+join:['회원가입',['회원가입 기능을 준비하고 있습니다. 지금은 가입 신청을 받지 않습니다.','센텀매거진의 모든 기사는 가입하지 않아도 읽을 수 있습니다.','문의 전화 070-7599-1239']],
+login:['로그인',['로그인 기능을 준비하고 있습니다.','센텀매거진의 모든 기사는 로그인하지 않아도 읽을 수 있습니다.','문의 전화 070-7599-1239']],
+find:['ID/비번찾기',['회원 기능을 준비하고 있어 아직 찾을 수 있는 계정이 없습니다.','회원가입이 시작되면 이곳에서 아이디와 비밀번호를 찾을 수 있습니다.','문의 전화 070-7599-1239']],
+about:['매체소개',['센텀매거진은 부산 센텀시티를 기반으로 경제, IT, 산업, 사회, 문화, 지역 소식을 전하는 인터넷신문으로 창간을 준비하고 있습니다.','## 편집 원칙','직접 확인한 내용을 씁니다. 다른 매체나 기관의 자료를 인용할 때는 출처를 밝힙니다.','광고나 협찬을 받은 글에는 그 사실을 표시합니다. AI로 만든 이미지와 영상에도 표시를 붙입니다.','발행인이 운영하는 교육기관과 관련된 기사에는 그 관계를 밝힙니다.','## 정정 보도','사실과 다른 내용이 확인되면 기사를 고치고 고친 내용을 알립니다. 정정 요청은 070-7599-1239로 받습니다.']],
+report:['기사제보',['교육 현장, 지역 행사, 이웃의 이야기를 알려주세요. 전화 070-7599-1239로 제보할 수 있습니다.','## 함께 알려주시면 좋은 것','언제, 어디서, 누가, 무엇을 했는지와 확인할 수 있는 연락처를 말씀해 주세요. 사진은 촬영자와 사진 속 인물의 동의를 받은 것이어야 합니다.','제보자의 신원은 동의 없이 공개하지 않습니다.']],
+privacy:['개인정보보호정책',['이 방침은 창간 준비용 초안입니다. 정식 발행 전에 실제 운영 방식에 맞게 확정합니다.','## 수집하는 정보','센텀매거진 누리집은 회원가입을 받지 않으며 입력 양식으로 개인정보를 수집하지 않습니다. 전화로 제보하시면 사실 확인을 위해 이름과 연락처를 여쭐 수 있습니다.','## 이용과 보관','받은 정보는 제보 확인과 회신에만 쓰고 목적을 다하면 지체 없이 파기합니다. 법령에 근거가 있거나 본인이 동의한 때가 아니면 다른 곳에 제공하지 않습니다.','## 문의','개인정보보호책임자 김영애, 전화 070-7599-1239. 열람, 정정, 삭제를 요청할 수 있습니다.']],
+terms:['이용약관',['이 약관은 창간 준비용 초안입니다. 정식 발행 전에 확정합니다.','## 저작권','센텀매거진이 만든 기사와 그림의 저작권은 센텀매거진에 있습니다. 개인이 링크로 공유하는 것은 자유이며 전문을 옮겨 싣거나 상업적으로 쓰려면 먼저 동의를 받아야 합니다.','## 책임의 범위','기사는 작성 당시 확인한 내용을 바탕으로 합니다. 제도와 일정은 바뀔 수 있으므로 신청이나 계약 전에는 담당 기관에 확인하시기 바랍니다.']],
+youth:['청소년보호정책',['센텀매거진은 청소년이 유해한 정보에 노출되지 않도록 기사와 광고를 관리합니다. 이 정책은 창간 준비용 초안입니다.','## 관리 방법','청소년에게 해로운 내용과 광고를 싣지 않으며 발견하면 바로 삭제합니다. 청소년이 등장하는 기사는 신원이 드러나지 않도록 살핍니다.','## 책임자','청소년보호책임자 김영애, 전화 070-7599-1239. 유해한 내용을 발견하시면 알려주세요.']]
+};
+
+/* ===== 그림 ===== */
+const G={
+1:['#ffc4b8','<path fill="#7d6cb8" d="M30 90h40v80H30zM250 70h40v100h-40z"/><path fill="#1b3fae" d="M50 78 270 52l14 22L64 102z"/><path fill="#16338f" d="M190 80h26l14 90h-54z"/><path fill="#10183a" d="M0 168h320v32H0z"/>'],
+2:['#cfdcff','<rect x="60" y="42" width="200" height="124" rx="12" fill="#1b3fae"/><path fill="#16338f" d="M60 72h200v24H60z"/><rect x="82" y="112" width="44" height="32" rx="5" fill="#ffd9d2"/><path fill="#fff" d="M146 114h90v9h-90zM146 133h60v9h-60z"/><circle cx="252" cy="156" r="27" fill="#d62f1c"/><path d="m240 156 9 10 17-19" stroke="#fff" stroke-width="7" fill="none"/>'],
+3:['#ffd9d2','<rect x="70" y="30" width="180" height="140" fill="#fff"/><path fill="#8fb0ff" d="M82 42h156v92H82z"/><circle cx="200" cy="68" r="14" fill="#fff1e8"/><path fill="#1b3fae" d="m82 134 48-52 34 34 24-20 50 38z"/><rect x="176" y="126" width="84" height="38" rx="6" fill="#d62f1c"/><text x="218" y="153" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="sans-serif">AI</text>'],
+4:['#1b3fae','<rect x="112" y="14" width="96" height="172" rx="14" fill="#10183a"/><path fill="#ffae9f" d="M120 28h80v144h-80z"/><path fill="#d62f1c" d="M120 130q40-40 80-10v52h-80z"/><path fill="#fff" d="m146 76 34 20-34 20z"/><path fill="#ffd9d2" d="M34 80h56v12H34zM50 104h40v12H50zM230 80h56v12h-56zM230 104h36v12h-36z"/>'],
+5:['#ffe9c7','<rect x="70" y="36" width="180" height="136" rx="8" fill="#fff"/><path fill="#d62f1c" d="M78 36h164q8 0 8 8v26H70V44q0-8 8-8z"/><g fill="#cfdcff"><path d="M88 86h24v20H88zM124 86h24v20h-24zM160 86h24v20h-24zM196 86h24v20h-24zM88 118h24v20H88z"/></g><path fill="#1b3fae" d="M124 118h24v20h-24z"/><path d="m158 134 18 18 44-46" stroke="#1b3fae" stroke-width="11" fill="none"/>'],
+6:['#cfdcff','<path fill="#10183a" d="M58 30h204v124H58z"/><path fill="#fff" d="M68 40h184v104H68z"/><path fill="#10183a" d="M140 154h40v16h30v10H110v-10h30z"/><circle cx="130" cy="86" r="30" fill="#d62f1c"/><path fill="#1b3fae" d="m176 124 32-60 32 60z"/><path d="M84 128q50-70 130-70" stroke="#10183a" stroke-width="4" fill="none"/><path fill="#10183a" d="M79 123h10v10H79zM209 53h10v10h-10z"/>'],
+7:['#ffc4b8','<path fill="#10183a" d="M62 76h196v96H62z"/><path fill="#fff" d="m60 50 190-30 5 24L64 74z"/><path fill="#10183a" d="m84 46 26-4-8 26-26 4zM136 38l26-4-8 26-26 4zM188 30l26-4-8 26-26 4z"/><path fill="#1b3fae" d="M76 92h168v66H76z"/><path fill="#fff" d="m146 104 34 21-34 21z"/>'],
+8:['#16338f','<rect x="44" y="36" width="232" height="58" rx="12" fill="#fff"/><path fill="#1b3fae" d="M62 52h150v9H62zM62 70h100v9H62z"/><path fill="#ffae9f" d="M44 114h70v52H44zM125 114h70v52h-70zM206 114h70v52h-70z"/><path fill="#d62f1c" d="M44 166l35-34 35 34zM125 166l50-34 20 34zM206 166l20-34 50 34z"/>'],
+9:['#ffd9d2','<path fill="#fff1e8" d="m226 74 94-54v150z"/><rect x="92" y="80" width="112" height="70" rx="8" fill="#1b3fae"/><path fill="#16338f" d="M204 98l28-14v60l-28-14z"/><circle cx="118" cy="54" r="30" fill="#10183a"/><circle cx="178" cy="54" r="30" fill="#10183a"/><circle cx="118" cy="54" r="10" fill="#ffd9d2"/><circle cx="178" cy="54" r="10" fill="#ffd9d2"/><path fill="#10183a" d="M140 150h16l26 50h-14l-20-36-20 36h-14z"/>'],
+10:['#1b3fae','<path fill="#ffd9d2" d="M50 24h220v90H50z"/><path fill="#d62f1c" d="M70 44h110v14H70zM70 70h70v10H70z"/><path fill="#fff" d="M214 100h48l-6 52h-36z"/><circle cx="238" cy="78" r="15" fill="#10183a"/><g fill="#10183a"><circle cx="60" cy="158" r="15"/><circle cx="116" cy="158" r="15"/><circle cx="172" cy="158" r="15"/><path d="M36 200q0-26 24-26t24 26zM92 200q0-26 24-26t24 26zM148 200q0-26 24-26t24 26z"/></g>'],
+11:['#ffe9c7','<path fill="#fff" d="M70 70h180v110H70z"/><path fill="#d62f1c" d="M60 46h200l12 40H48z"/><path fill="#fff" d="M100 46h40l-3 40H92zM180 46h40l8 40h-45z"/><path fill="#1b3fae" d="M90 104h72v50H90zM184 104h44v76h-44z"/><path fill="#ffd9d2" d="M100 114h24v30h-24zM130 114h24v30h-24z"/><path fill="#10183a" d="M0 180h320v20H0z"/>'],
+12:['#10183a','<circle cx="258" cy="44" r="18" fill="#fff1e8"/><path fill="#1b3fae" d="M0 146h320v54H0z"/><g stroke="#ffd9d2" fill="none" stroke-width="3"><path d="M0 70q45 40 90-30 70 110 140 0 45 70 90 40"/><path d="M30 92v32M55 82v42M115 74v50M140 90v34M180 90v34M205 74v50M260 80v44M290 88v36"/></g><path fill="#fff" d="M85 36h10v128H85zM225 36h10v128h-10zM0 122h320v7H0zM0 136h320v5H0z"/>'],
+20:['#16338f','<path fill="#fff" d="M0 160h320v40H0z"/><path fill="#d62f1c" d="M40 160v-50l36-34 36 34v50z"/><path fill="#ffe3a8" d="M66 122h20v38H66z"/><path fill="#fff" d="m34 114 42-42 42 42-8 6-34-34-34 34z"/><path fill="#ffae9f" d="M210 160v-42l32-28 32 28v42z"/><path fill="#ffe3a8" d="M232 126h20v18h-20z"/><path fill="#2f7d5b" d="m160 34 32 50h-14l24 40h-84l24-40h-14z"/><path fill="#10183a" d="M154 124h12v36h-12z"/><circle cx="160" cy="32" r="8" fill="#ffe3a8"/><g fill="#fff"><circle cx="30" cy="40" r="4"/><circle cx="96" cy="26" r="4"/><circle cx="230" cy="44" r="4"/><circle cx="286" cy="70" r="4"/></g>'],
+22:['#cfdcff','<path fill="#1b3fae" d="M50 130h34v40H50zM100 108h34v62h-34zM150 86h34v84h-34zM200 58h34v112h-34z"/><path d="M46 104 100 78l48-20 70-34" stroke="#d62f1c" stroke-width="9" fill="none"/><path fill="#d62f1c" d="m208 10 36 4-20 30z"/><path fill="#10183a" d="M36 170h248v8H36z"/>'],
+24:['#1b3fae','<path fill="#fff" d="m160 22 70 24v52q0 52-70 82-70-30-70-82V46z"/><path fill="#ffd9d2" d="m160 22 70 24v52q0 52-70 82z"/><path d="m126 98 26 28 46-54" stroke="#d62f1c" stroke-width="14" fill="none"/>'],
+25:['#ffd9d2','<path d="M70 170v-40l50-60 70 14" stroke="#1b3fae" stroke-width="20" fill="none" stroke-linejoin="round"/><circle cx="120" cy="70" r="17" fill="#10183a"/><circle cx="70" cy="130" r="17" fill="#10183a"/><path d="m190 84 26-16M190 84l20 26" stroke="#10183a" stroke-width="10"/><ellipse cx="238" cy="94" rx="19" ry="25" fill="#fff"/><path fill="#16338f" d="M36 168h248v14H36z"/>'],
+28:['#ffc4b8','<rect x="40" y="36" width="140" height="82" rx="16" fill="#fff"/><path fill="#fff" d="m70 114 6 30 28-30z"/><path fill="#1b3fae" d="M62 60h96v10H62zM62 82h66v10H62z"/><rect x="150" y="84" width="130" height="72" rx="16" fill="#1b3fae"/><path fill="#1b3fae" d="m250 152-4 28-26-28z"/><text x="215" y="134" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="sans-serif">AI</text>'],
+29:['#ffe9c7','<path d="M50 44h28l24 86h118l24-64H88" stroke="#10183a" stroke-width="9" fill="none"/><circle cx="118" cy="158" r="12" fill="#10183a"/><circle cx="206" cy="158" r="12" fill="#10183a"/><path fill="#d62f1c" d="M106 72h40v48h-32z"/><path fill="#1b3fae" d="M152 46h32v74h-32z"/><path fill="#ffae9f" d="M190 82h40l-14 38h-26z"/><path fill="#d62f1c" d="m272 34 24 32h-14v44h-20V66h-14z"/>'],
+30:['#10183a','<g stroke="#ffae9f" stroke-width="7"><path d="M130 24v152M150 24v152M170 24v152M190 24v152M84 70h152M84 90h152M84 110h152M84 130h152"/></g><rect x="106" y="46" width="108" height="108" rx="8" fill="#1b3fae"/><rect x="130" y="70" width="60" height="60" fill="#fff"/><path fill="#d62f1c" d="M142 82h36v36h-36z"/>'],
+31:['#8fb0ff','<circle cx="250" cy="50" r="24" fill="#fff1e8"/><path fill="#fff" d="M56 118 238 62q24-4 22 10-2 8-20 14L78 134z"/><path fill="#d62f1c" d="m56 118-22-34 16-4 34 28z"/><path fill="#1b3fae" d="m138 94-46-46 20-4 74 34zM150 112l-10 58 18-6 38-68z"/><path fill="#fff" opacity=".7" d="M20 170h110v10H20zM210 150h90v10h-90z"/>'],
+32:['#ffd9d2','<path d="M126 62V42h68v20" stroke="#10183a" stroke-width="11" fill="none"/><rect x="62" y="60" width="196" height="112" rx="10" fill="#1b3fae"/><path fill="#16338f" d="M62 60h196v44q-98 36-196 0z"/><rect x="144" y="104" width="32" height="26" rx="4" fill="#ffe3a8"/>'],
+33:['#1b3fae','<circle cx="160" cy="98" r="72" fill="#ffe3a8"/><circle cx="160" cy="98" r="56" fill="#ffd27a"/><path d="m126 70 18 58 16-46 16 46 18-58M118 90h84" stroke="#10183a" stroke-width="9" fill="none"/>'],
+34:['#ffc4b8','<path fill="#1b3fae" d="M0 150h320v50H0z"/><path fill="#10183a" d="M34 126h252l-26 42H62z"/><path fill="#d62f1c" d="M70 98h44v28H70zM162 98h44v28h-44zM116 68h44v28h-44z"/><path fill="#fff" d="M116 98h44v28h-44zM70 68h44v28H70z"/><path fill="#8fb0ff" d="M162 68h44v28h-44z"/><path fill="#fff" d="M222 54h34v72h-34z"/><path fill="#10183a" d="M228 64h22v10h-22z"/>'],
+35:['#10183a','<path fill="#1b3fae" d="M0 70q40-24 80 0t80 0 80 0 80 0v130H0z"/><path fill="#4468d8" d="M0 110q40-24 80 0t80 0 80 0 80 0v90H0z"/><path fill="#8fb0ff" d="M0 152q40-24 80 0t80 0 80 0 80 0v48H0z"/><path fill="#ffe3a8" d="M120 104q40-38 84 0l24-20v40l-24-20q-44 38-84 0z"/><circle cx="142" cy="100" r="5" fill="#10183a"/><g fill="#ffd9d2"><circle cx="60" cy="40" r="5"/><circle cx="260" cy="30" r="5"/><circle cx="180" cy="46" r="4"/></g>'],
+36:['#3a2550','<path fill="#7d6cb8" d="M0 70h64v110H0zM256 50h64v130h-64z"/><path fill="#ffe3a8" d="M14 90h14v18H14zM38 90h14v18H38zM14 124h14v18H14zM270 74h14v18h-14zM294 74h14v18h-14zM294 108h14v18h-14z"/><path fill="#2f7d5b" d="m160 28 66 140H94z"/><path d="M142 72q20 14 40-4M126 106q36 24 68-8M108 142q52 30 104-10" stroke="#ffe3a8" stroke-width="6" fill="none"/><circle cx="160" cy="26" r="10" fill="#d62f1c"/><path fill="#10183a" d="M0 178h320v22H0zM150 168h20v12h-20z"/>']};
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pic=a=>a.img?`<img src="${E(a.img)}" alt="" style="aspect-ratio:8/5;object-fit:cover">`:`<svg viewBox="0 0 320 200" aria-hidden="true"><path fill="${(G[a.g]||G[1])[0]}" d="M0 0h320v200H0z"/>${(G[a.g]||G[1])[1]}</svg>`;
+const row=a=>`<a class="row" href="#article-${a.id}"><div>${pic(a)}</div><div><h3>${E(a.t)}</h3><p>${E(a.x)}</p>${a.c?'<span class="tag">센텀 소식</span>':''}</div></a>`;
+const body=b=>b.map(p=>p.startsWith('## ')?`<h2>${E(p.slice(3))}</h2>`:`<p>${E(p)}</p>`).join('');
+
+/* 첫 화면 */
+const n=new Date();
+$('day').textContent=`· ${n.getFullYear()}년 ${n.getMonth()+1}월 ${n.getDate()}일 ${'일월화수목금토'[n.getDay()]}요일`;
+$('nav').innerHTML=[['all','전체기사'],...Object.entries(S)].map(([k,v])=>`<a href="#${k}">${v}</a>`).join('');
+const L=A.find(a=>a.id===1);$('lt').textContent=L.t;$('lp').textContent=L.x;
+$('pick').innerHTML=PICK.map(i=>A.find(a=>a.id===i)).filter(Boolean).map(a=>`<a href="#article-${a.id}">${pic(a)}<h2>${E(a.t)}</h2><p>${E(a.x)}</p><span class="tag">${S[a.s]}${a.c?" · 센텀 소식":""}</span></a>`).join('');
+$('secs').innerHTML=Object.entries(S).map(([k,v])=>`<section><div class="sh"><h2>${v}</h2><a href="#${k}" aria-label="${v} 기사 더보기">더보기</a></div>${A.filter(a=>a.s===k).slice(0,3).map(row).join('')}</section>`).join('');
+let w='';for(const [x,y,c,r] of [[770,270,3,9],[828,250,2,10],[1072,280,3,8],[1200,336,3,6],[706,306,2,7]])for(let i=0;i<c;i++)for(let j=0;j<r;j++)if((i*3+j*5+x)%4)w+=`<path d="M${x+i*13} ${y+j*18}h6v8h-6z"/>`;
+$('win').innerHTML=w;
+let b='<path stroke-width="9" d="M0 505h800"/><path stroke-width="5" d="M0 522h800"/><path stroke-width="13" d="M190 350v200M520 350v200"/><path stroke-width="4" d="M0 470Q110 450 190 354Q355 610 520 354Q610 470 800 500"/>';
+for(let x=215;x<520;x+=25){const t=(x-190)/330,y=(1-t)**2*354+2*t*(1-t)*610+t*t*354;b+=`<path stroke-width="2" d="M${x} ${y}V505"/>`}
+for(let x=20;x<800;x+=60)b+=`<path stroke-width="3" d="M${x} 505v17"/>`;
+$('br').innerHTML=b;
+
+/* 화면 전환 */
+const show=(h,t)=>{$('home').hidden=true;$('view').hidden=false;$('out').innerHTML=h;document.title=t+' | 센텀매거진'};
+const list=(t,r)=>show(`<h1>${E(t)}</h1><p>${r.length}건</p>${r.length?`<div class="list">${r.map(row).join('')}</div>`:'<p>맞는 기사가 없습니다. 다른 낱말로 찾아보세요.</p>'}`,t);
+const go=()=>{
+  const k=location.hash.slice(1),a=A.find(a=>'article-'+a.id===k),cur=a?a.s:k;
+  document.querySelectorAll('#nav a').forEach(e=>e.getAttribute('href')==='#'+cur?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
+  if(a){const m=A.filter(o=>o.s===a.s&&o!==a);
+    show(`<article class="art"><a class="tag" href="#${a.s}">${S[a.s]}</a><h1>${E(a.t)}</h1><p class="by" style="margin:0;font-size:15px">${E(a.w||'센텀매거진 편집부')} · ${E(a.d)} · 창간 준비호</p>${pic(a)}<p class="lead">${E(a.x)}</p>${body(a.b)}${a.src?`<p class="src">참고 자료: ${a.src.map(([n,u])=>`<a href="${E(u)}" target="_blank" rel="noopener">${E(n)}</a>`).join(', ')}</p>`:''}<div class="btns"><a href="#${a.s}">${S[a.s]} 목록</a><a href="#home">첫 화면</a></div>${m.length?`<h2>같은 섹션 기사</h2>${m.slice(0,3).map(row).join('')}`:''}</article>`,a.t)}
+  else if(k==='all')list('전체기사',A);
+  else if(k==='centum')list('센텀 소식',A.filter(a=>a.c));
+  else if(S[k])list(S[k],A.filter(a=>a.s===k));
+  else if(P[k])show(`<article class="art"><h1>${P[k][0]}</h1>${body(P[k][1])}</article>`,P[k][0]);
+  else{$('home').hidden=false;$('view').hidden=true;document.title='센텀매거진'}
+  scrollTo(0,0)};
+addEventListener('hashchange',go);go();
+$('sf').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;const l=q.toLowerCase();
+  document.querySelectorAll('#nav a').forEach(e=>e.removeAttribute('aria-current'));
+  list(`‘${q}’ 검색 결과`,A.filter(a=>(a.t+a.x+a.b.join(' ')+S[a.s]).toLowerCase().includes(l)));scrollTo(0,0)});
+/* 검색 결과에서 같은 주소를 다시 눌러도 이동 */
+document.addEventListener('click',e=>{const x=e.target.closest('a[href^="#"]');if(x&&x.getAttribute('href')===location.hash)go()});
+}
+</script>
+</body>
+</html>
